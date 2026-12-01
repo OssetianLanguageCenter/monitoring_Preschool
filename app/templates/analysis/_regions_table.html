@@ -1,0 +1,38 @@
+{% from "_macros.html" import avg_cell %}
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Район</th>
+        <th class="num">Детей</th>
+        {% for level in GROUP_LEVELS %}
+          <th class="num">{{ GROUP_LEVELS[level] }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td><a class="row-link" href="{{ url_for('analysis.region', region_id=row.region.id) }}">{{ row.region.name }}</a></td>
+          <td class="num">{{ row.children }}</td>
+          {% for level in GROUP_LEVELS %}
+            <td class="num">{{ avg_cell(row.levels.get(level)) }}</td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td>Итого</td>
+        <td class="num">{{ total_children }}</td>
+        {% for level in GROUP_LEVELS %}
+          <td class="num">{{ avg_cell(totals.get(level)) }}</td>
+        {% endfor %}
+      </tr>
+    </tfoot>
+  </table>
+</div>
+<p class="table-note">
+  Средний балл: 3 — достаточный, 2 — близкий к достаточному, 1 — недостаточный, 0 — отсутствует.
+  В расчёт идёт последний завершённый опрос каждого ребёнка.
+</p>

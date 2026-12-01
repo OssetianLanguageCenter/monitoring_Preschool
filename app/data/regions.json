@@ -1,0 +1,14 @@
+[
+  {"name": "Алагирский", "sort_order": 1},
+  {"name": "Ардонский", "sort_order": 2},
+  {"name": "Дигорский", "sort_order": 3},
+  {"name": "Ирафский", "sort_order": 4},
+  {"name": "Кировский", "sort_order": 5},
+  {"name": "Моздокский", "sort_order": 6},
+  {"name": "Правобережный", "sort_order": 7},
+  {"name": "Пригородный", "sort_order": 8},
+  {"name": "Иристонский", "sort_order": 9},
+  {"name": "Затеречный", "sort_order": 10},
+  {"name": "Промышленный", "sort_order": 11},
+  {"name": "Северо-Западный", "sort_order": 12}
+]

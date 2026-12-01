@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ kindergarten.name }} — {{ kindergarten.locality }}{% endblock %}
+
+{% block brand_url %}{{ url_for('analysis.index') }}{% endblock %}
+
+{% block main_class %}page page-wide{% endblock %}
+
+{% block nav %}
+  <span class="nav-hint">обновляется каждые {{ REFRESH_SECONDS }} с</span>
+{% endblock %}
+
+{% block content %}
+  <div class="breadcrumbs">
+    <a href="{{ url_for('analysis.index') }}">Районы</a>
+    <span>/</span>
+    <a href="{{ url_for('analysis.region', region_id=region.id) }}">{{ region.name }}</a>
+    <span>/</span>
+    <span>{{ kindergarten.name }}</span>
+  </div>
+
+  <div class="page-head">
+    <h1>{{ kindergarten.name }}</h1>
+    <span class="badge">{{ kindergarten.locality }}</span>
+  </div>
+  <p class="summary">Воспитателей: {{ rows|length }} · детей: {{ total_children }}</p>
+
+  <div data-poll="{{ url_for('analysis.kindergarten_fragment', kindergarten_id=kindergarten.id) }}" data-poll-interval="{{ REFRESH_SECONDS * 1000 }}">
+    {% include "analysis/_kindergarten_table.html" %}
+  </div>
+{% endblock %}

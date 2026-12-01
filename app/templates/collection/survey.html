@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ child.nickname }} — вопрос {{ number }}{% endblock %}
+
+{% block nav %}
+  <a class="nav-link" href="{{ url_for('collection.children') }}">К списку</a>
+{% endblock %}
+
+{% block content %}
+  <div class="survey-head">
+    <div>
+      <div class="survey-child">{{ child.nickname }}</div>
+      <div class="muted">Вопрос {{ number }} из {{ total }}</div>
+    </div>
+  </div>
+
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="{{ total }}" aria-valuenow="{{ answered_count }}">
+    <span style="width: {{ (answered_count / total * 100)|round(1) }}%"></span>
+  </div>
+
+  {% if show_block_title and question.block_title %}
+    <p class="block-title">{{ question.block_title }}</p>
+  {% endif %}
+
+  <p class="question">{{ question.text }}</p>
+
+  <form method="post" action="{{ url_for('collection.answer', survey_id=survey.id) }}" class="levels">
+    <button class="level level-3" type="submit" name="score" value="3" aria-label="Высокий уровень">
+      <span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+      <span class="level-label">Высокий</span>
+    </button>
+
+    <button class="level level-2" type="submit" name="score" value="2" aria-label="Средний уровень">
+      <span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>
+      <span class="level-label">Средний</span>
+    </button>
+
+    <button class="level level-1" type="submit" name="score" value="1" aria-label="Низкий уровень">
+      <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+      <span class="level-label">Низкий</span>
+    </button>
+
+    <button class="level level-0" type="submit" name="score" value="0" aria-label="Не говорит">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="level-label">Не говорит</span>
+    </button>
+
+    <button class="level level-skip" type="submit" name="skip" value="1" aria-label="Пропустить вопрос">
+      <span class="skip-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h13"></path>
+          <path d="M12 5l7 7-7 7"></path>
+        </svg>
+      </span>
+      <span class="level-label">Пропустить</span>
+    </button>
+  </form>
+
+  <p class="hint center">Ответ сохраняется сразу. «Пропустить» — без ответа.</p>
+{% endblock %}

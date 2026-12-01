@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Дети{% endblock %}
+
+{% block nav %}
+  <a class="nav-link" href="{{ url_for('collection.profile') }}">Профиль</a>
+{% endblock %}
+
+{% block content %}
+  <h1>Дети</h1>
+  <p class="muted">
+    {{ teacher.fio }} · {{ teacher.kindergarten.name }} · {{ GROUP_LEVELS[teacher.group_level] }} группа
+  </p>
+
+  <ul class="child-list">
+    {% for child, last in rows %}
+      <li>
+        <form method="post" action="{{ url_for('collection.start_survey', child_id=child.id) }}">
+          <button class="child-row" type="submit">
+            <span class="child-name">{{ child.nickname }}</span>
+            <span class="child-date">
+              {% if last %}изменено {{ last.strftime('%d.%m.%Y') }}{% else %}нет данных{% endif %}
+            </span>
+          </button>
+        </form>
+      </li>
+    {% else %}
+      <li class="empty">Пока нет детей. Добавьте первого ниже.</li>
+    {% endfor %}
+  </ul>
+
+  <form method="post" action="{{ url_for('collection.add_child') }}" class="add-child">
+    <input name="nickname" placeholder="Имя (псевдоним)" required maxlength="120" autocomplete="off">
+    <button class="btn btn-primary btn-block" type="submit">Добавить и начать опрос</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Найденные воспитатели{% endblock %}
+
+{% block nav %}
+  <a class="nav-link" href="{{ url_for('collection.profile') }}">Профиль</a>
+{% endblock %}
+
+{% block content %}
+  <h1>Кто из них вы?</h1>
+  <p class="muted">Найдено несколько совпадений. Выберите себя.</p>
+
+  <ul class="cards">
+    {% for teacher in matches %}
+      <li class="card">
+        <div class="card-title">{{ teacher.fio }}</div>
+        <div class="muted">{{ teacher.kindergarten.name }}, {{ teacher.kindergarten.locality }}</div>
+        <div class="muted">{{ GROUP_LEVELS[teacher.group_level] }} группа{% if teacher.phone %} · {{ teacher.phone }}{% endif %}</div>
+        <form method="post" action="{{ url_for('collection.restore_profile', teacher_id=teacher.id) }}">
+          <button class="btn btn-primary btn-block" type="submit">Это я</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

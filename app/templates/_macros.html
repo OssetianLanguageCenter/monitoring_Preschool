@@ -1,0 +1,7 @@
+{% macro avg_cell(value) -%}
+{%- if value is none -%}
+<span class="muted">—</span>
+{%- else -%}
+<span class="{{ 'avg-good' if value >= 2.5 else ('avg-warn' if value >= 1.5 else 'avg-bad') }}">{{ '%.2f'|format(value) }}</span>
+{%- endif -%}
+{% endmacro %}

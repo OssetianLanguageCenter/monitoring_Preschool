@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ region.name }} район{% endblock %}
+
+{% block brand_url %}{{ url_for('analysis.index') }}{% endblock %}
+
+{% block main_class %}page page-wide{% endblock %}
+
+{% block nav %}
+  <span class="nav-hint">обновляется каждые {{ REFRESH_SECONDS }} с</span>
+{% endblock %}
+
+{% block content %}
+  <div class="breadcrumbs">
+    <a href="{{ url_for('analysis.index') }}">Районы</a>
+    <span>/</span>
+    <span>{{ region.name }}</span>
+  </div>
+
+  <div class="page-head">
+    <h1>{{ region.name }} район</h1>
+  </div>
+  <p class="summary">Детских садов: {{ rows|length }} · детей: {{ total_children }}</p>
+
+  <div data-poll="{{ url_for('analysis.region_fragment', region_id=region.id) }}" data-poll-interval="{{ REFRESH_SECONDS * 1000 }}">
+    {% include "analysis/_region_table.html" %}
+  </div>
+{% endblock %}

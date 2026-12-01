@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Данные воспитателя{% endblock %}
+
+{% block nav %}
+  {% if teacher %}<a class="nav-link" href="{{ url_for('collection.children') }}">Дети</a>{% endif %}
+{% endblock %}
+
+{% block content %}
+  <h1>Данные воспитателя</h1>
+  <p class="muted">Заполняются один раз. Дальше приложение узнаёт вас по куке на этом телефоне.</p>
+
+  <form method="post" class="form">
+    <label>ФИО
+      <input name="fio" value="{{ form.fio }}" required maxlength="200" autocomplete="name">
+    </label>
+
+    <label>Образование / категория
+      <input name="education" value="{{ form.education }}" maxlength="255" placeholder="Например: высшее, первая категория">
+    </label>
+
+    <label>Детский сад (название и номер)
+      <input name="kindergarten" value="{{ form.kindergarten }}" required maxlength="200" list="kindergarten-names" placeholder="Например: ДОУ №27">
+      <datalist id="kindergarten-names">
+        {% for name in kindergarten_names %}<option value="{{ name }}"></option>{% endfor %}
+      </datalist>
+    </label>
+
+    <label>Населённый пункт
+      <input name="locality" value="{{ form.locality }}" required maxlength="200" placeholder="Например: г. Владикавказ">
+    </label>
+
+    <label>Район
+      <select name="region_id" required>
+        <option value="">— выберите —</option>
+        {% for region in regions %}
+          <option value="{{ region.id }}" {% if form.region_id|string == region.id|string %}selected{% endif %}>{{ region.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Уровень группы
+      <select name="group_level" required>
+        <option value="">— выберите —</option>
+        {% for key, title in GROUP_LEVELS.items() %}
+          <option value="{{ key }}" {% if form.group_level == key %}selected{% endif %}>{{ title }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Телефон <span class="hint">необязательно, нужен для восстановления данных</span>
+      <input name="phone" value="{{ form.phone }}" maxlength="30" inputmode="tel" autocomplete="tel">
+    </label>
+
+    <button class="btn btn-primary btn-block" type="submit">Сохранить</button>
+  </form>
+
+  {% if teacher %}
+    <form method="post" action="{{ url_for('collection.logout') }}" class="inline-form">
+      <button class="btn btn-ghost" type="submit">Сменить воспитателя</button>
+    </form>
+  {% endif %}
+
+  <details class="card">
+    <summary>Восстановить данные по телефону или ФИО</summary>
+    <p class="muted">Пригодится, если кука пропала или вы зашли с другого телефона.</p>
+    <form method="post" action="{{ url_for('collection.find_profile') }}" class="form">
+      <label>Телефон или ФИО
+        <input name="query" required placeholder="Введите телефон или фамилию">
+      </label>
+      <button class="btn btn-secondary btn-block" type="submit">Найти</button>
+    </form>
+  </details>
+{% endblock %}

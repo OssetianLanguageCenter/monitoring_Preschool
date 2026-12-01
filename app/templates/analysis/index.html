@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Мониторинг по районам{% endblock %}
+
+{% block brand_url %}{{ url_for('analysis.index') }}{% endblock %}
+
+{% block main_class %}page page-wide{% endblock %}
+
+{% block nav %}
+  <span class="nav-hint">обновляется каждые {{ REFRESH_SECONDS }} с</span>
+{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <h1>Мониторинг по районам</h1>
+    <span class="badge">осетинский язык</span>
+  </div>
+
+  <div data-poll="{{ url_for('analysis.index_fragment') }}" data-poll-interval="{{ REFRESH_SECONDS * 1000 }}">
+    {% include "analysis/_regions_table.html" %}
+  </div>
+{% endblock %}

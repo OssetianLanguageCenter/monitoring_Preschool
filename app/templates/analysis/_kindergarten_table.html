@@ -1,0 +1,39 @@
+{% from "_macros.html" import avg_cell %}
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Воспитатель</th>
+        <th class="num">Детей</th>
+        <th>Уровень группы и средний балл</th>
+        <th>Последний опрос</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>{{ row.teacher.fio }}</td>
+          <td class="num">{{ row.children }}</td>
+          <td>
+            {% if row.levels %}
+              {% for level, avg in row.levels.items() %}
+                <div>{{ GROUP_LEVELS.get(level, level) }} — {{ avg_cell(avg) }}</div>
+              {% endfor %}
+            {% else %}
+              <span class="muted">нет завершённых опросов</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if row.last %}
+              {{ row.last.strftime('%d.%m.%Y') }}
+            {% else %}
+              <span class="muted">—</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4" class="muted">В этом детском саду пока нет воспитателей.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

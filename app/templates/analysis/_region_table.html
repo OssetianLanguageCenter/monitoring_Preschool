@@ -1,0 +1,40 @@
+{% from "_macros.html" import avg_cell %}
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Детский сад</th>
+        <th>Населённый пункт</th>
+        <th class="num">Детей</th>
+        {% for level in GROUP_LEVELS %}
+          <th class="num">{{ GROUP_LEVELS[level] }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td><a class="row-link" href="{{ url_for('analysis.kindergarten', kindergarten_id=row.kindergarten.id) }}">{{ row.kindergarten.name }}</a></td>
+          <td>{{ row.kindergarten.locality }}</td>
+          <td class="num">{{ row.children }}</td>
+          {% for level in GROUP_LEVELS %}
+            <td class="num">{{ avg_cell(row.levels.get(level)) }}</td>
+          {% endfor %}
+        </tr>
+      {% else %}
+        <tr><td colspan="{{ GROUP_LEVELS|length + 3 }}" class="muted">В районе пока нет детских садов с данными.</td></tr>
+      {% endfor %}
+    </tbody>
+    {% if rows %}
+      <tfoot>
+        <tr>
+          <td colspan="2">Итого</td>
+          <td class="num">{{ total_children }}</td>
+          {% for level in GROUP_LEVELS %}
+            <td class="num">{{ avg_cell(totals.get(level)) }}</td>
+          {% endfor %}
+        </tr>
+      </tfoot>
+    {% endif %}
+  </table>
+</div>
